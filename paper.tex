@@ -1,0 +1,129 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{6bp}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathcal T}
+\newcommand{\TF}{\mathcal{TF}}
+\newcommand{\WP}{\mathcal P}
+\newcommand{\med}{\leq_{\mathrm s}}
+\newcommand{\nats}{\mathbb N}
+\hypersetup{pdftitle={Maximal towers of computable sets and functions have the same Medvedev degree},pdfauthor={Zirun Nie},pdfkeywords={computability theory, maximal towers, Medvedev degrees, Muchnik degrees, pseudointersections},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Maximal towers of computable sets and functions have the same Medvedev degree\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}6 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.} McDonald's Question 5.1 asks whether four conversions between maximal towers can be made in the Muchnik sense. All four admit uniform algorithms, hence hold in the stronger Medvedev sense. The construction replaces each input by finitely many labelled copies. At stage $e$ a copy must carry a label at least $e$. This guarantees strict descent. Along any infinite computable pseudointersection the labels would tend to infinity, supplying an unbounded computable lower bound for the original function tower.
+
+\smallskip\noindent\textit{Keywords.} Computable sets, maximal towers, pseudointersections, Medvedev reducibility.
+
+\section{What a set can remember about a function}
+
+A decreasing sequence of functions leaves a numerical trace at every input. If we record only the inputs at which a row is positive, even a maximal function tower can lose all of its structure. To see this, start with any maximal tower $(g_e)$ and replace each row by $g_e+1$. It remains maximal: an unbounded computable common eventual lower bound $h$ for the new rows would give the unbounded common lower bound $x\mapsto\max\{h(x)-1,0\}$ for the old ones. Yet every new row has the same positive support, the whole of $\nats$.
+
+Lempp, Miller, Nies and Soskova studied the computational strength of sequences coding maximal towers and other classical families of computable sets \cite{lmns}. McDonald introduced the corresponding function towers and asked about four conversions involving a third object, a weak set tower, in Question 5.1 of \cite{mcd}. His map assigns value $x$ to each member $x$ of a set and zero elsewhere, thereby converting a strict set tower into a function tower. The example above explains the difficulty in going back. Our construction records several heights over the same input and allows the minimum recorded height to rise with the row number.
+
+\section{Definitions and main result}
+
+Write $C\subseteq^*D$ when $C\setminus D$ is finite, and $f\leq^* g$ when $f(x)\leq g(x)$ for all but finitely many $x$. An infinite computable set $P$ is a computable \emph{pseudointersection} of a family $(C_e)$ if $P\subseteq^* C_e$ for every $e$. We take $\nats=\{0,1,\ldots\}$ throughout. We use the mass problems in McDonald's Definitions 1.13, 2.4, 2.18 and 2.19 \cite{mcd}.
+
+\begin{itemize}
+\item A member of $\T$ is a sequence of infinite computable sets with $C_{e+1}\subseteq^* C_e$, with $C_e\setminus C_{e+1}$ infinite at every step, and with no computable pseudointersection. In $\T^-$ the infinite computable sets need only be linearly ordered by $\subseteq^*$ and have no computable pseudointersection. As in McDonald's Remark 2.20, every finite subfamily of a weak tower has infinite intersection.
+\item A member of $\TF$ is a sequence of unbounded computable functions $g_e\colon\nats\to\nats$ with $g_{e+1}\leq^* g_e$ and $g_{e+1}(x)<g_e(x)$ infinitely often at each step. Maximality says that no unbounded computable $h$ satisfies $h\leq^*g_e$ for every $e$.
+\end{itemize}
+The individual rows are computable. Their joint code, accessed as an oracle, need not be. For mass problems $A,B$, $A\med B$ means that a single oracle algorithm sends each member of $B$ to a member of $A$. For Muchnik reducibility the algorithm may depend on the input.
+
+\begin{theorem}\label{thm:main}
+The mass problems $\T$, $\T^-$ and $\TF$ have the same Medvedev degree. In particular parts (a), (b), (c) and (d) of McDonald's Question 5.1 all have affirmative answers.
+\end{theorem}
+
+The following table reads each conversion in the direction in which an algorithm is run. Thus an input in $B$ and an output in $A$ correspond to $A\med B$.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Question 5.1 & Input & Output\\\midrule
+(a) & maximal function tower & strict maximal set tower\\
+(b) & maximal weak set tower & strict maximal set tower\\
+(c) & maximal weak set tower & maximal function tower\\
+(d) & maximal function tower & maximal weak set tower\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Turning a function tower into a set tower}
+
+Identify $\nats^2$ with $\nats$ by a fixed computable pairing with computable inverse. For each $e$ put
+\[
+ m_e(x)=\min_{i\leq e} g_i(x),\qquad
+ A_e=\{(x,k): e\leq k\leq m_e(x)\}.
+\]
+For a fixed $x$, the zeroth row has exactly $g_0(x)+1$ copies of $x$. The upper limit keeps these fibres finite. The lower limit moves with $e$ and gives the labels their force.
+
+\begin{lemma}\label{lem:labels}
+Suppose $(g_i)$ consists of computable functions and every finite pointwise minimum $m_e$ is unbounded. The sets $A_e$ form an exactly nested sequence of infinite computable sets, with $A_e\setminus A_{e+1}$ infinite. If an infinite computable $P$ satisfies $P\subseteq^* A_e$ for every $e$, then $P$ computes, by a single procedure independent of $(g_i)$, an unbounded computable $h$ with $h\leq^*g_e$ for every $e$.
+\end{lemma}
+
+\begin{proof}
+Membership in a given $A_e$ requires just $e+1$ values at the input $x$. Since $m_{e+1}\leq m_e$, we have $A_{e+1}\subseteq A_e$. For infinitely many $x$, $m_e(x)\geq e$. Each pair $(x,e)$ at such an input lies in $A_e\setminus A_{e+1}$.
+
+Suppose $P$ is a computable pseudointersection. For every $b$, only finitely many pairs in $A_0$ have first coordinate at most $b$. Since $P\setminus A_0$ is finite, the first coordinates in $P$ are unbounded. By searching $P$ in pairing order, choose pairs $(x_j,k_j)\in P$ with $x_0<x_1<\cdots$. Define
+\[
+ h(x)=\begin{cases}k_j & x=x_j,\\ 0 & x\notin\{x_0,x_1,\ldots\}.\end{cases}
+\]
+To evaluate $h(x)$, search until the first $x_j\geq x$. The search terminates, so $h$ is computable. For each fixed $r$, only finitely many chosen pairs fall outside $A_r$. Consequently $r\leq k_j\leq m_r(x_j)\leq g_r(x_j)$ eventually in $j$. The lower inequality for arbitrary $r$ makes $h$ unbounded. The upper inequality, together with its zero values off the selected inputs, gives $h\leq^*g_r$ for every $r$.
+\end{proof}
+
+For a function tower, $m_e$ agrees with $g_e$ off a finite set, since $g_e\leq^*g_i$ for each $i\leq e$. Each $m_e$ is therefore unbounded. Maximality rules out the function in Lemma~\ref{lem:labels}. The array $(A_e)$ is a member of $\T$, computed uniformly from the input oracle. This proves $\T\med\TF$.
+
+There is a converse at the level of individual witnesses. Given an unbounded $h$ with $h\leq^* g_e$ for every $e$, successively choose $x_0<x_1<\cdots$ with $h(x_j)\geq j$. This search is effective in $h$, and the set $P=\{(x_j,h(x_j)):j\in\nats\}$ is decidable in $h$ by searching for the first $x_j$ at least as large as the queried first coordinate. Fix $e$. For all large $j$, the value $h(x_j)$ is at least $e$ and is at most each of the finitely many $g_i(x_j)$ with $i\leq e$. Thus $P\subseteq^* A_e$. Together with Lemma~\ref{lem:labels} this gives uniform witness conversions in both directions, also for noncomputable witnesses relative to their own oracles.
+
+\section{Making every level of a weak set tower strict}
+
+In fact the following construction applies to the class $\WP$ of sequences of computable sets with infinite finite intersections and no computable pseudointersection. It applies in particular to $\T^-$, even when the input listing does not give the almost-inclusion order.
+
+\begin{proposition}\label{prop:sets}
+There is a uniform reduction $\T\med\WP$.
+\end{proposition}
+\begin{proof}
+For an input $(G_i)$ set $F_e=\bigcap_{i\leq e}G_i$ and define
+\[
+ B_e=\{(x,k):x\in F_e,\ e\leq k\leq x\}.
+\]
+This is again a uniformly obtained array of individually computable sets. It is nested, and each $x\in F_e$ with $x\geq e$ contributes $(x,e)$ to $B_e\setminus B_{e+1}$.
+
+If $P$ were an infinite computable pseudointersection of the $B_e$, put
+\[
+ H=\{x:(\exists k\leq x)\ (x,k)\in P\}.
+\]
+This is a computable set by bounded search. It is infinite since almost all pairs of $P$ lie in $B_0$, with only finitely many copies over each $x$. If $x\in H\setminus F_e$, any witnessing pair in $P$ lies outside $B_e$. Distinct $x$ give distinct exceptions, and $P\setminus B_e$ is finite. Thus $H\subseteq^*F_e$ and in particular $H\subseteq^*G_e$ for every $e$, contrary to the hypothesis on the input.
+\end{proof}
+
+Here too the converse witness map has a simple form. For an infinite pseudointersection $H$ of the $G_i$, take $P=\{(x,x):x\in H\}$. For each $e$, almost every $x\in H$ belongs to all of $G_0,\ldots,G_e$ and satisfies $x\geq e$. Hence $P\subseteq^*B_e$. The diagonal map preserves computability relative to any oracle.
+
+\section{The four answers}
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:labels} gives (a), $\T\med\TF$. Proposition~\ref{prop:sets} gives (b), $\T\med\T^-$. The identity gives $\T^-\med\T$. For the other known direction, McDonald's Proposition 2.21 sends a strict set tower $(C_e)$ to $g_e(x)=x$ on $C_e$ and $0$ elsewhere. For an unbounded computable $h$, its computable positive support has infinitely many elements outside some $C_e$, so $h(x)>g_e(x)$ infinitely often. Almost inclusion and infinite differences give the two descent conditions. Hence $\TF\med\T$. Composition now gives (c), $\TF\med\T^-$, and (d), $\T^-\med\TF$.
+\end{proof}
+
+The operators just described do not ask for indices witnessing that the individual input rows are computable. They read only the joined sequence. In particular the same constructions prove the equivalences relative to any fixed oracle, with maximality tested against the sets or functions computable in that oracle.
+
+\paragraph{Research contributions.} I chose computability theory as a research direction and asked that every part of Question 5.1 be addressed in a single paper. Astra (OpenAI) developed the labelled constructions and the proofs, and assisted with the manuscript.
+
+\begin{thebibliography}{2}
+\bibitem{lmns} Steffen Lempp, Joseph S. Miller, Andr\'e Nies and Mariya I. Soskova, \emph{Maximal towers and ultrafilter bases in computability theory}, Journal of Symbolic Logic \textbf{88} (2023), 1170--1190. \href{https://doi.org/10.1017/jsl.2022.60}{doi:10.1017/jsl.2022.60}.
+\bibitem{mcd} Logan McDonald, \emph{Maximal Eventually Different Families of Computable Functions}, 2026. Definitions 1.11--1.13, 2.4 and 2.18--2.19, Remark 2.20, Proposition 2.21, and Question 5.1(a)--(d). \href{https://arxiv.org/abs/2607.17512}{arXiv:2607.17512}.
+\end{thebibliography}
+\end{document}

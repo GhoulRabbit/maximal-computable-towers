@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when referring to the result."
+type: generic
+title: "Maximal towers of computable sets and functions have the same Medvedev degree"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+version: "1.0"
+date-released: "2026-12-06"
+url: "https://ghoulrabbit.github.io/maximal-computable-towers/"
+repository-code: "https://github.com/GhoulRabbit/maximal-computable-towers"
