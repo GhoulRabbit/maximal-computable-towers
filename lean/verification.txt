@@ -1,0 +1,66 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+TowerBarrier.lean  SHA-256 854b5413bef86cbd200cd0a104455d3479c1cf9ab470a3fc252c719766cf3e2d
+  LabelTower.ghost_pseudo [Classical.choice, Quot.sound, propext]
+  LabelTower.miss_many [Classical.choice, Quot.sound, propext]
+  LabelTower.width_diverges [Classical.choice, Quot.sound, propext]
+  LabelTower.no_fixed_bound [Classical.choice, Quot.sound, propext]
+TowerCore.lean  SHA-256 a6606a0525054a26f312dd8a16a3ed57c3d004d470f38d8f459df0ddf77599fb
+  LabelTower.Chain.centered [Classical.choice, Quot.sound, propext]
+  LabelTower.Strict.chain [Classical.choice, Quot.sound, propext]
+  LabelTower.escape [Classical.choice, Quot.sound, propext]
+TowerCost.lean  SHA-256 113169ac1a90b596f3e6cfc88b98f0b71dd8ad35001c6bfabd598764ba6f7477
+  LabelTower.arbitrary_slow [Classical.choice, Quot.sound, propext]
+  LabelTower.function_width_diverges [Classical.choice, Quot.sound, propext]
+  LabelTower.no_fixed_bound_functions [Classical.choice, Quot.sound, propext]
+TowerCylinder.lean  SHA-256 5152d5bf1f968e63cd6043c9184d91738f26bd9fb8748f7513c36733991f829b
+  LabelTower.Attempt.inherits [Classical.choice, Quot.sound, propext]
+  LabelTower.Attempt.force_many [Classical.choice, Quot.sound, propext]
+  LabelTower.Attempt.good_thin [Classical.choice, Quot.sound, propext]
+TowerDecision.lean  SHA-256 1490eb1a55027905422648cad61f75f86334805b3f0e62453c391490a8959ede
+  LabelTower.Probe.certificate [Quot.sound, propext]
+  LabelTower.Procedure.computed_limit [Classical.choice, Quot.sound, propext]
+  LabelTower.no_bounded_recovery [Classical.choice, Quot.sound, propext]
+TowerExist.lean  SHA-256 ba51712c33102a50f37194fc1546617de910b1178d7c9ea3ca064334384204a5
+  LabelTower.listed [Classical.choice, Quot.sound, propext]
+  LabelTower.strict_exists [Classical.choice, Quot.sound, propext]
+  LabelTower.uniform_pseudo [Classical.choice, Quot.sound, propext]
+TowerGap.lean  SHA-256 03a592a6a9f8a5fb3fe4a4225f8f4a4e077c9a009f76eb90eca64c438d1728b9
+  LabelTower.gaps [Classical.choice, Quot.sound, propext]
+  LabelTower.glue [Classical.choice, Quot.sound, propext]
+TowerGeneric.lean  SHA-256 8eab92a3ff8e0ae2a67f4927e4407a74adc9f490dcba7b36532b7e6ac12a17f0
+  LabelTower.regular_mask [Classical.choice, Quot.sound, propext]
+  LabelTower.stable_limit [Classical.choice, Quot.sound, propext]
+TowerLabels.lean  SHA-256 4c20456ef9610ac3613a92cc04e472face1a0c3047c285c9bac4b11a4107b4e8
+  LabelTower.label_down [Classical.choice, Quot.sound, propext]
+  LabelTower.label_drops [Classical.choice, Quot.sound, propext]
+  LabelTower.computable_extract [Classical.choice, Quot.sound, propext]
+  LabelTower.extract_lower [Classical.choice, Quot.sound, propext]
+  LabelTower.Heights.strict [Classical.choice, Quot.sound, propext]
+TowerMask.lean  SHA-256 b3750171ab67eddc2c6c342b6618343131494d5771fc55738015085d2dccbce2
+  LabelTower.constant_near_zero [Classical.choice, Quot.sound, propext]
+  LabelTower.hide_chain [Classical.choice, Quot.sound, propext]
+TowerRecords.lean  SHA-256 c0e699d7abc6202f9a5d462b2e63c64c36544a82bc5e4348305461d977b90d94
+  LabelTower.computable_record [Classical.choice, Quot.sound, propext]
+  LabelTower.record_pseudo [Classical.choice, Quot.sound, propext]
+  LabelTower.witness_equivalence [Classical.choice, Quot.sound, propext]
+TowerSeparation.lean  SHA-256 1ae03859cbbb0dc03b186a7d141b12fa50956de3ad5d19b48850e4dbe197c973
+  LabelTower.Attempt.boundary_cover [Classical.choice, Quot.sound, propext]
+  LabelTower.simultaneous_avoidance [Classical.choice, Quot.sound, propext]
+  LabelTower.separation [Classical.choice, Quot.sound, propext]
+TowerSets.lean  SHA-256 f8b08191061257325ebe3508f7756940793a8653c2e2223054640769059cfa99
+  LabelTower.weigh_equivalence [Classical.choice, Quot.sound, propext]
+  LabelTower.strictify_equivalence [Classical.choice, Quot.sound, propext]
+  LabelTower.strictify_nested [Quot.sound, propext]
+  LabelTower.Centered.strict [Classical.choice, Quot.sound, propext]
+TowerUniform.lean  SHA-256 c43de117d115e168d840d653ff8b385fafd20e979c9debf8e00bfff8980d7666
+  LabelTower.label_single [Classical.choice, Quot.sound, propext]
+  LabelTower.weigh_single [Classical.choice, Quot.sound, propext]
+  LabelTower.scheduled_prefix [Classical.choice, Quot.sound, propext]
+  LabelTower.McDonald [Classical.choice, Quot.sound, propext]
+
+14 local modules passed.
+Exit status 0.
