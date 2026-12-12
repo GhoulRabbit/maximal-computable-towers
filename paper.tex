@@ -2,7 +2,7 @@
 \usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
-\usepackage{booktabs}
+\usepackage{booktabs,needspace}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
 \setlength{\parindent}{1.15em}
@@ -25,105 +25,186 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Maximal towers of computable sets and functions have the same Medvedev degree\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}6 December 2026
+\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 
-\noindent\textbf{Abstract.} McDonald's Question 5.1 asks whether four conversions between maximal towers can be made in the Muchnik sense. All four admit uniform algorithms, hence hold in the stronger Medvedev sense. The construction replaces each input by finitely many labelled copies. At stage $e$ a copy must carry a label at least $e$. This guarantees strict descent. Along any infinite computable pseudointersection the labels would tend to infinity, supplying an unbounded computable lower bound for the original function tower.
+\noindent\textbf{Abstract.}
+All four conversions in McDonald's Question 5.1 hold uniformly. A single natural-valued query per output bit converts a maximal function tower into a strict maximal set tower. For an unordered weak tower the cost is different. Any computable nondecreasing positive bound tending to infinity suffices as a budget of membership queries per output position in row $e$. No constant suffices, even if the program and bound may depend on the input and we charge only for distinct input rows. In fact, fix any strict maximal tower and replace selected rows by the full set. For a comeager set of choices the resulting weak tower computes neither kind of strict tower with bounded row access. The obstruction uses the computability of individual output rows, even though no indices for them are supplied.
 
-\smallskip\noindent\textit{Keywords.} Computable sets, maximal towers, pseudointersections, Medvedev reducibility.
+\section{An order hidden in the input}
 
-\section{What a set can remember about a function}
+Suppose a sequence of infinite computable sets is decreasing modulo finite sets and has no infinite computable pseudointersection. Inserting copies of the full set between its rows preserves the almost-inclusion order as a relation on the family. It may destroy the order in which the rows were listed. Does this cost anything computationally? With unrestricted oracle access it costs nothing at the level of Medvedev degrees. With a fixed limit on how many input rows can be consulted for one decision, it can cost the entire reduction.
 
-A decreasing sequence of functions leaves a numerical trace at every input. If we record only the inputs at which a row is positive, even a maximal function tower can lose all of its structure. To see this, start with any maximal tower $(g_e)$ and replace each row by $g_e+1$. It remains maximal: an unbounded computable common eventual lower bound $h$ for the new rows would give the unbounded common lower bound $x\mapsto\max\{h(x)-1,0\}$ for the old ones. Yet every new row has the same positive support, the whole of $\nats$.
+Lempp, Miller, Nies and Soskova \cite{lmns} studied the mass problem of coding maximal towers of computable sets. McDonald \cite{mcd} compared this problem with two variants and asked four questions about their Muchnik degrees. We give explicit operators, then prove the separation above. It holds even for weak towers obtained by obscuring one fixed strict tower.
 
-Lempp, Miller, Nies and Soskova studied the computational strength of sequences coding maximal towers and other classical families of computable sets \cite{lmns}. McDonald introduced the corresponding function towers and asked about four conversions involving a third object, a weak set tower, in Question 5.1 of \cite{mcd}. His map assigns value $x$ to each member $x$ of a set and zero elsewhere, thereby converting a strict set tower into a function tower. The example above explains the difficulty in going back. Our construction records several heights over the same input and allows the minimum recorded height to rise with the row number.
+\subsection{Conventions}
 
-\section{Definitions and main result}
+Let $\nats$ start at zero. Write $P\subseteq^* A$ for finiteness of $P\setminus A$ and $f\leq^*g$ for eventual pointwise inequality. A pseudointersection of $(A_e)$ is an infinite $P$ with $P\subseteq^* A_e$ for every $e$. A set in a row is given by its characteristic function. A function value, including zero, is read as one natural number. As in Definition 1.11 of \cite{mcd}, the oracle gives a joined sequence by a computable pairing with computable inverse. Each row is computable in its own right. A uniform list of programs for the rows is not part of the data.
 
-Write $C\subseteq^*D$ when $C\setminus D$ is finite, and $f\leq^* g$ when $f(x)\leq g(x)$ for all but finitely many $x$. An infinite computable set $P$ is a computable \emph{pseudointersection} of a family $(C_e)$ if $P\subseteq^* C_e$ for every $e$. We take $\nats=\{0,1,\ldots\}$ throughout. We use the mass problems in McDonald's Definitions 1.13, 2.4, 2.18 and 2.19 \cite{mcd}.
-
+We use four mass problems. The first three consist of sequences of infinite computable sets without computable pseudointersections.
 \begin{itemize}
-\item A member of $\T$ is a sequence of infinite computable sets with $C_{e+1}\subseteq^* C_e$, with $C_e\setminus C_{e+1}$ infinite at every step, and with no computable pseudointersection. In $\T^-$ the infinite computable sets need only be linearly ordered by $\subseteq^*$ and have no computable pseudointersection. As in McDonald's Remark 2.20, every finite subfamily of a weak tower has infinite intersection.
-\item A member of $\TF$ is a sequence of unbounded computable functions $g_e\colon\nats\to\nats$ with $g_{e+1}\leq^* g_e$ and $g_{e+1}(x)<g_e(x)$ infinitely often at each step. Maximality says that no unbounded computable $h$ satisfies $h\leq^*g_e$ for every $e$.
+\item In $\T$, $A_{e+1}\subseteq^* A_e$ and $A_e\setminus A_{e+1}$ is infinite for every $e$. We call such a tower strict.
+\item In $\T^-$, for every $i,j$ at least one of $A_i\subseteq^* A_j$ and $A_j\subseteq^* A_i$ holds. Rows may repeat and there is no listing order requirement.
+\item In $\WP$, every finite intersection is infinite.
+\item In $\TF$, the rows are unbounded computable functions $g_e$. For each $e$ we have $g_{e+1}\leq^*g_e$ and $g_{e+1}(x)<g_e(x)$ for infinitely many $x$. No unbounded computable $h$ satisfies $h\leq^*g_e$ for all $e$.
 \end{itemize}
-The individual rows are computable. Their joint code, accessed as an oracle, need not be. For mass problems $A,B$, $A\med B$ means that a single oracle algorithm sends each member of $B$ to a member of $A$. For Muchnik reducibility the algorithm may depend on the input.
 
-\begin{theorem}\label{thm:main}
-The mass problems $\T$, $\T^-$ and $\TF$ have the same Medvedev degree. In particular parts (a), (b), (c) and (d) of McDonald's Question 5.1 all have affirmative answers.
+The convention on infinite rows in $\T^-$ matters. Definition 2.18 of \cite{mcd} states the order and maximality clauses concisely. We use the convention in its Remark 2.20, which asserts that a finite subfamily has infinite intersection. A least row modulo finite sets witnesses this. Admitting finite rows would let a computable constant sequence of empty sets satisfy both clauses, changing the problem.
+
+For mass problems $X,Y$, $X\med Y$ means that a single oracle program computes a member of $X$ from every member of $Y$. In a Muchnik reduction the program can depend on the input. A query to an array has an address $(i,x)$. For a computation of one output value, its \emph{row cost} is the number of distinct $i$ used. The program can read many entries in each such row and can choose successive queries adaptively. We count afresh for every output position.
+
+\begin{theorem}\label{positive}
+The four mass problems have the same Medvedev degree. In the direction from $\TF$ to $\T$, or from $\T$ to $\TF$, one query per position suffices. Given any nondecreasing unbounded computable $s\colon\nats\to\nats$, a member of $\WP$ can be converted to a member of $\T$ with exact inclusion, or to a member of $\TF$, using at most $s(e)+1$ nonadaptive queries at each position of row $e$.
 \end{theorem}
 
-The following table reads each conversion in the direction in which an algorithm is run. Thus an input in $B$ and an output in $A$ correspond to $A\med B$.
+\begin{theorem}\label{negative}
+Fix any $A\in\T$. For $z\in 2^{\nats}$ put
+\[
+ H(z)_i=\begin{cases} A_i& z(i)=1,\\ \nats& z(i)=0.\end{cases}
+\]
+For a comeager set of $z$, $H(z)\in\T^-$ and no oracle program on $H(z)$ computes a member of $\T$ or $\TF$ with bounded row cost across all output positions. The program and the bound may both depend on $z$.
+\end{theorem}
+
+In particular the strict and weak problems separate under Muchnik reductions with a bounded number of queries per bit. Theorem~\ref{negative} permits an arbitrary number of queries within each charged row. Its restriction to masks with infinitely many ones is natural. The retained rows then have cofinal indices and any pseudointersection would work for $A$.
+
+For completeness, strict towers exist. List all computable subsets of $\nats$ without requiring a computable listing. Start from $\nats$. At stage $i$, split the current row computably into two infinite pieces by alternating its increasing enumeration. Choose a piece which fails to almost contain the $i$th set if that set is infinite. At least one piece qualifies. The choice need have no uniform procedure. Each individual row is computable and the sequence has the required properties.
+
+\section{One query and two witness maps}
+
+For any array $g$ of natural-valued functions define a labelled array by
+\begin{equation}\label{labels}
+ L(g)_e=\{(x,k): e<k\leq g_e(x)\}.
+\end{equation}
+Use a standard pairing $n=\langle x,k\rangle$ with both coordinates at most $n$, and write $c(n)=x$ and $t(n)=k$. Membership requires just $g_e(x)$. If $g_{e+1}\leq^*g_e$, only finitely many columns $x$ can violate inclusion of consecutive rows. At each such $x$ there are finitely many labels in the later row. If $g_e$ is unbounded, infinitely many $x$ give the disappearing label $(x,e+1)$. Thus strictness of the output requires no strict pointwise drops in the input.
+
+\begin{lemma}\label{witness}
+For every $g$, pseudointersections of $L(g)$ and unbounded common eventual lower bounds of $g$ compute each other by fixed procedures which use no access to $g$.
+\end{lemma}
+\begin{proof}
+Given a pseudointersection $P$, put
+\[
+ m(x)=\min\{n\in P:c(n)\geq x\},\qquad
+ h(x)=\begin{cases}t(m(x))&c(m(x))=x,\\0&\text{otherwise}.\end{cases}
+\]
+The search terminates since $P\subseteq^* L(g)_0$ and only finitely many pairs there have column below $x$. Also $m(x)\geq x$. For each fixed $e$, eventually $m(x)\in L(g)_e$, which gives $h(x)\leq g_e(x)$ even at inputs where the selected column overshoots $x$.
+
+Why does the rule for overshoots leave any large values? Set $y=c(m(x))$. The search for $m(y)$ has a smaller set of candidates, still containing $m(x)$. Hence $m(y)=m(x)$. For any threshold $e$, take $x$ large enough for $m(x)\in L(g)_e$. Then $h(y)=t(m(x))>e$.
+
+Conversely, given an unbounded common eventual lower bound $h$, take
+\[
+ P_h=\{(x,h(x)):(\forall y<x)\ h(y)<h(x)\}.
+\]
+This is decidable in $h$ by a bounded test. The first input reaching any prescribed height is a record point, so $P_h$ is infinite. For any $e$, choose $u$ with $h(u)\geq e$. Every record after $u$ has height greater than $e$, and eventually $h(x)\leq g_e(x)$. This gives $P_h\subseteq^*L(g)_e$.
+\end{proof}
+
+In particular a function tower goes to a strict set tower. An earlier version of \eqref{labels} used the minimum of the first $e+1$ rows as the ceiling. This is useful for exact nesting. Almost inclusion permits the single-row ceiling in \eqref{labels}.
+
+\begin{proof}[Proof of Theorem~\ref{positive}]
+For sets $C$ put $W(C)_e(x)=x$ on $C_e$ and zero elsewhere, as in Proposition 2.21 of \cite{mcd}. If $h$ is an unbounded lower bound modulo finite sets for $W(C)$, its positive support is infinite and almost contained in every $C_e$. Conversely from a pseudointersection $P$ one obtains such an $h$ by giving $x$ value $x$ on $P$ and zero elsewhere. For a strict tower the infinite differences give strict drops away from zero, so $W$ sends $\T$ to $\TF$.
+
+For $G\in\WP$ let $C_e=\bigcap_{i\leq s(e)}G_i$. Every $C_e$ is infinite, the array is nested, and its pseudointersections are exactly those of $G$ by cofinality. Apply $L$ to $W(C)$. Explicitly, the resulting test at $(x,k)$ is
+\[
+ e<k\leq x\quad\text{and}\quad (\forall i\leq s(e))\ x\in G_i.
+\]
+The test is exactly nested and gives strict drops. Lemma~\ref{witness} and the support argument give maximality. Applying $W$ once more costs no additional input queries. The finite intersection of any initial segment is computable by hardwiring the finitely many programs involved. The oracle test itself needs none of those programs. The inclusions $\T\subseteq\T^-\subseteq\WP$ complete the cycle.
+\end{proof}
+
+In the order of McDonald's Question 5.1 the four conversions are as follows. Put $U(G)=L(W(C))$ with $s(e)=e$.
 \begin{center}
-\begin{tabular}{@{}cll@{}}\toprule
-Question 5.1 & Input & Output\\\midrule
-(a) & maximal function tower & strict maximal set tower\\
-(b) & maximal weak set tower & strict maximal set tower\\
-(c) & maximal weak set tower & maximal function tower\\
-(d) & maximal function tower & maximal weak set tower\\\bottomrule
+\begin{tabular}{@{}clll@{}}
+\toprule
+Part & Input & Output & Operator\\\midrule
+(a) & function tower & strict set tower & $L$\\
+(b) & weak set tower & strict set tower & $U$\\
+(c) & weak set tower & function tower & $W\circ U$\\
+(d) & function tower & weak set tower & $L$\\\bottomrule
 \end{tabular}
 \end{center}
+All four answers are affirmative. The operators and their witness maps work relative to any fixed oracle when row computability and maximality are relativized together.
 
-\section{Turning a function tower into a set tower}
+\section{From bounded certificates to local constancy}
 
-Identify $\nats^2$ with $\nats$ by a fixed computable pairing with computable inverse. For each $e$ put
-\[
- m_e(x)=\min_{i\leq e} g_i(x),\qquad
- A_e=\{(x,k): e\leq k\leq m_e(x)\}.
-\]
-For a fixed $x$, the zeroth row has exactly $g_0(x)+1$ copies of $x$. The upper limit keeps these fibres finite. The lower limit moves with $e$ and gives the labels their force.
+We now isolate the reason a bounded number of row queries is too little. Work in Cantor space with its basic cylinders $[z\upharpoonright b]$ of masks agreeing with $z$ below $b$. A \emph{certificate} for a bit $f(z)$ is a finite set $S$ such that agreement with $z$ on $S$ forces the same value of $f$. Certificates can vary with the input. They need not be found effectively.
 
-\begin{lemma}\label{lem:labels}
-Suppose $(g_i)$ consists of computable functions and every finite pointwise minimum $m_e$ is unbounded. The sets $A_e$ form an exactly nested sequence of infinite computable sets, with $A_e\setminus A_{e+1}$ infinite. If an infinite computable $P$ satisfies $P\subseteq^* A_e$ for every $e$, then $P$ computes, by a single procedure independent of $(g_i)$, an unbounded computable $h$ with $h\leq^*g_e$ for every $e$.
+\begin{lemma}\label{stable}
+Let $F\colon 2^{\nats}\to 2^{\nats}$. Suppose each bit $F(z)(n)$ has a certificate of size at most $k$, independent of $z,n$. If points of local constancy of the entire sequence $F$ are dense in a cylinder $V$, then $F$ is locally constant at every point of $V$.
 \end{lemma}
-
 \begin{proof}
-Membership in a given $A_e$ requires just $e+1$ values at the input $x$. Since $m_{e+1}\leq m_e$, we have $A_{e+1}\subseteq A_e$. For infinitely many $x$, $m_e(x)\geq e$. Each pair $(x,e)$ at such an input lies in $A_e\setminus A_{e+1}$.
+If the assertion fails at $z\in V$, choose for every $i$ a mask $y_i$ agreeing with $z$ below $i$ and a coordinate $n_i$ at which the outputs differ. Let $D_i$ be the union of two certificates, one at $y_i$ and one at $z$, for that bit. Then $|D_i|\leq 2k$.
 
-Suppose $P$ is a computable pseudointersection. For every $b$, only finitely many pairs in $A_0$ have first coordinate at most $b$. Since $P\setminus A_0$ is finite, the first coordinates in $P$ are unbounded. By searching $P$ in pairing order, choose pairs $(x_j,k_j)\in P$ with $x_0<x_1<\cdots$. Define
+Pick a finite $R$ of maximum cardinality among sets contained in infinitely many $D_i$. Such a maximum exists by the bound and the empty set is eligible. Take $r$ above all elements of $R$ and large enough that $[z\upharpoonright r]\subseteq V$. For each $b\geq r$ we can choose $i\geq b$ with
 \[
- h(x)=\begin{cases}k_j & x=x_j,\\ 0 & x\notin\{x_0,x_1,\ldots\}.\end{cases}
+ D_i\cap[r,b)=\varnothing.
 \]
-To evaluate $h(x)$, search until the first $x_j\geq x$. The search terminates, so $h$ is computable. For each fixed $r$, only finitely many chosen pairs fall outside $A_r$. Consequently $r\leq k_j\leq m_r(x_j)\leq g_r(x_j)$ eventually in $j$. The lower inequality for arbitrary $r$ makes $h$ unbounded. The upper inequality, together with its zero values off the selected inputs, gives $h\leq^*g_r$ for every $r$.
+Indeed among the $D_i$ containing $R$, each $j\in[r,b)$ occurs only finitely often by maximality of $R$.
+
+Choose a point $w$ of local constancy agreeing with $z$ below $r$. Take $b\geq r$ such that $F$ is constant on $[w\upharpoonright b]$, then choose $i$ as above. Splice the first $b$ bits of $w$ onto each of $z$ and $y_i$, keeping the two tails. The splices belong to the same cylinder of constancy. They retain their respective certificates since the three masks agree below $r$ and neither certificate visits $[r,b)$. The outputs still differ at $n_i$, a contradiction.
 \end{proof}
 
-For a function tower, $m_e$ agrees with $g_e$ off a finite set, since $g_e\leq^*g_i$ for each $i\leq e$. Each $m_e$ is therefore unbounded. Maximality rules out the function in Lemma~\ref{lem:labels}. The array $(A_e)$ is a member of $\T$, computed uniformly from the input oracle. This proves $\T\med\TF$.
+The uniform bound in this lemma applies within one output row. There is no restriction on the location of a queried input row. Without a size bound, an output may, for example, mark the first one of a mask and be locally constant everywhere except at the zero mask.
 
-There is a converse at the level of individual witnesses. Given an unbounded $h$ with $h\leq^* g_e$ for every $e$, successively choose $x_0<x_1<\cdots$ with $h(x_j)\geq j$. This search is effective in $h$, and the set $P=\{(x_j,h(x_j)):j\in\nats\}$ is decidable in $h$ by searching for the first $x_j$ at least as large as the queried first coordinate. Fix $e$. For all large $j$, the value $h(x_j)$ is at least $e$ and is at most each of the finitely many $g_i(x_j)$ with $i\leq e$. Thus $P\subseteq^* A_e$. Together with Lemma~\ref{lem:labels} this gives uniform witness conversions in both directions, also for noncomputable witnesses relative to their own oracles.
+\begin{lemma}\label{generic}
+Let $B(z)=(B_e(z))$ be an array of sets for each mask $z$. Assume every individual membership bit is continuous. Let $E$ be a set of masks on which every row of $B(z)$ is computable. Except on a meager subset of $E$ in the ambient space, every $z\in E$ is a point of local constancy of each row, with a possibly different cylinder for each row.
+\end{lemma}
+\begin{proof}
+Fix $e$ and a computable set $P$. The class on which $B_e(z)=P$ is closed, being an intersection of closed bit conditions. Its boundary is nowhere dense. Discard these boundaries for the countably many choices of $e,P$. At each remaining $z\in E$, the actual value of every row is on the list and $z$ is interior to the corresponding equality class.
+\end{proof}
 
-\section{Making every level of a weak set tower strict}
+\section{The lower bound}
 
-In fact the following construction applies to the class $\WP$ of sequences of computable sets with infinite finite intersections and no computable pseudointersection. It applies in particular to $\T^-$, even when the input listing does not give the almost-inclusion order.
+\begin{proof}[Proof of Theorem~\ref{negative}]
+It suffices to treat set outputs. Composing a function output with $L$ preserves the bound because one value is requested.
 
-\begin{proposition}\label{prop:sets}
-There is a uniform reduction $\T\med\WP$.
+Fix a program and an integer $k$. On each output bit stop with a failure symbol just before a $(k+1)$st distinct input row is consulted. Regard divergence as failure too. Define $B_e(z)(n)$ to equal the answer of this modified computation on $H(z)$, assigning the default bit zero on failure. This defines a mathematical function on all masks. No effective test for divergence is used. Every result, including a failure, has a certificate of size at most $k$. In fact when another mask agrees on the rows already read, the computation, including any infinite run confined to those rows, is unchanged.
+
+Let $E$ be the masks on which every bit succeeds and $B(z)\in\T$. We show that $E$ is meager. Suppose otherwise. By Lemma~\ref{generic}, the set $D$ of points in $E$ where each row is locally constant is nonmeager. Its closure therefore contains a nonempty cylinder $V$. Lemma~\ref{stable} applied separately to each row makes every row locally constant at every point of $V$.
+
+Two consequences will be used. First, every finite list of output rows at any point of $V$ agrees with the same list at a point of $D$, by density and local constancy. Thus throughout $V$ we have infinite finite intersections and almost descent. Second, every computation in $V$ succeeds. A failure would be preserved on a cylinder meeting $D$. In particular let $z_0$ be the mask given by the defining prefix of $V$ followed by zeros. Then
+\[
+ B^0=B(z_0)\quad\text{is uniformly computable}.
+\]
+Indeed $H(z_0)$ has only finitely many rows other than the full set, each with its own program. This conclusion at one finite mask is the only joint computability needed.
+
+There is now a computable pseudointersection $P$ of $B^0$. For each $j$ take the least $x\geq j$ common to $B^0_0,\ldots,B^0_j$. The range is infinite as the choices are unbounded, and membership of $x$ is decided by the first $x+1$ searches. Only the first $e$ choices can miss $B^0_e$.
+
+We construct $k+1$ pairwise disjoint blocks of fresh mask coordinates. Start with $Q=P$ and a cutoff $s$ past the defining prefix of $V$. At a step choose $w\in D$ agreeing with $z_0$ below $s$. Since $B(w)$ is maximal and $Q$ is infinite computable, choose a row $i$ for which
+\[
+ Q'=Q\setminus B_i(w)
+\]
+is infinite. This set is computable since this individual row is computable. Choose $t>s$ so that agreement with $w$ below $t$ fixes all of $B_i(w)$. Let $v$ agree with $w$ below $t$ and with $z_0$ afterwards. It differs from $z_0$ only inside $[s,t)$. It lies in $V$ and $B_i(v)=B_i(w)$. Save the block, $v$ and $i$, then replace $Q$ by $Q'$ and $s$ by $t$.
+
+Take $e$ at least as large as every saved row index. Almost descent at each saved $v$ implies that the final $Q$ meets $B_e(v)$ only finitely often. On the other hand $Q\subseteq P\subseteq^*B^0_e$. Thus for infinitely many $n$,
+\[
+ B_e(z_0)(n)=1,\qquad B_e(v)(n)=0\quad\text{for every saved }v .
+\]
+Any certificate at $(z_0,e,n)$ must meet all $k+1$ disjoint blocks. This contradicts the bound $k$.
+
+There are countably many programs and bounds. Their success sets have meager union. The masks with finitely many ones are countable too. Removing all these masks leaves the claimed comeager class.
+\end{proof}
+
+The proof never tests whether an outcome is a maximal tower. It uses only the countable collection of possible computable rows and finitely many successive appeals to maximality. In particular the same bad input defeats all candidate programs. This is stronger than producing one counterexample for each proposed uniform procedure.
+
+\begin{proposition}\label{late}
+Suppose a single program sends every member of $\T^-$ to a member of $\T$ or, with a fixed choice of target, to a member of $\TF$. Suppose row $e$ has a finite cost bound $b_e$ valid for all legal inputs and positions in that row. Then $b_e\to\infty$.
 \end{proposition}
 \begin{proof}
-For an input $(G_i)$ set $F_e=\bigcap_{i\leq e}G_i$ and define
-\[
- B_e=\{(x,k):x\in F_e,\ e\leq k\leq x\}.
-\]
-This is again a uniformly obtained array of individually computable sets. It is nested, and each $x\in F_e$ with $x\geq e$ contributes $(x,e)$ to $B_e\setminus B_{e+1}$.
-
-If $P$ were an infinite computable pseudointersection of the $B_e$, put
-\[
- H=\{x:(\exists k\leq x)\ (x,k)\in P\}.
-\]
-This is a computable set by bounded search. It is infinite since almost all pairs of $P$ lie in $B_0$, with only finitely many copies over each $x$. If $x\in H\setminus F_e$, any witnessing pair in $P$ lies outside $B_e$. Distinct $x$ give distinct exceptions, and $P\setminus B_e$ is finite. Thus $H\subseteq^*F_e$ and in particular $H\subseteq^*G_e$ for every $e$, contrary to the hypothesis on the input.
+Use $L$ for the function target. Fix $A\in\T$ and truncate each row at its own bound, as in the proof above. Every infinite mask succeeds. In Lemma~\ref{generic} the stable points are now dense in the entire space. Each row has a finite bound, so Lemma~\ref{stable} again applies. Use $z_0$ identically zero. The same construction with any prescribed number $m$ of blocks gives, at every sufficiently late $e$, a bit whose certificate at $z_0$ needs at least $m$ rows. Hence $b_e\geq m$ eventually. Effectivity of the numerical sequence $(b_e)$ is unnecessary. The original computation on the zero mask succeeds because any failure of the truncation would persist on an infinite mask.
 \end{proof}
 
-Here too the converse witness map has a simple form. For an infinite pseudointersection $H$ of the $G_i$, take $P=\{(x,x):x\in H\}$. For each $e$, almost every $x\in H$ belongs to all of $G_0,\ldots,G_e$ and satisfies $x\geq e$. Hence $P\subseteq^*B_e$. The diagonal map preserves computability relative to any oracle.
+Thus a prescribed nondecreasing positive computable row budget suffices exactly when it tends to infinity. This statement uses the joined representation. Coding a natural number by the characteristic function of its graph would change the cost of a value query.
 
-\section{The four answers}
-\begin{proof}[Completion of Theorem~\ref{thm:main}]
-Lemma~\ref{lem:labels} gives (a), $\T\med\TF$. Proposition~\ref{prop:sets} gives (b), $\T\med\T^-$. The identity gives $\T^-\med\T$. For the other known direction, McDonald's Proposition 2.21 sends a strict set tower $(C_e)$ to $g_e(x)=x$ on $C_e$ and $0$ elsewhere. For an unbounded computable $h$, its computable positive support has infinitely many elements outside some $C_e$, so $h(x)>g_e(x)$ infinitely often. Almost inclusion and infinite differences give the two descent conditions. Hence $\TF\med\T$. Composition now gives (c), $\TF\med\T^-$, and (d), $\T^-\med\TF$.
-\end{proof}
+\section{Formal verification}
 
-The operators just described do not ask for indices witnessing that the individual input rows are computable. They read only the joined sequence. In particular the same constructions prove the equivalences relative to any fixed oracle, with maximality tested against the sets or functions computable in that oracle.
+The accompanying \href{https://github.com/GhoulRabbit/maximal-computable-towers/tree/v2/lean}{Lean development} uses Mathlib's notion of computability. The theorem \textit{LabelTower.McDonald} proves all four maps with primitive recursive addresses and decoders. \textit{arbitrary\_slow} proves the scheduled bounds. The code constructs a strict tower from an enumeration of programs and proves both witness directions for \eqref{labels}.
 
-\paragraph{Research contributions.} I chose computability theory as a research direction and asked that every part of Question 5.1 be addressed in a single paper. Astra (OpenAI) developed the labelled constructions and the proofs, and assisted with the manuscript.
+For the lower bound, \textit{no\_bounded\_recovery} treats any countable list of partial binary decision trees for each of the two targets. Each candidate has its own depth bound and must compute a joint array on finite masks whenever all its outputs exist there. The proof gives a common avoiding mask in every cylinder. The countable boundary cover is proved in \textit{Attempt.boundary\_cover}. The passage from oracle programs to these trees is the argument above. With $A$ fixed, a query to a fresh row asks for one mask bit. Between fresh rows the run is determined, including any divergence. Lean works directly with the resulting trees. The declarations \textit{width\_diverges} and \textit{function\_width\_diverges} prove the certificate form of Proposition~\ref{late} for total operators computable on the constant full array.
+
+\section*{Acknowledgment}
+I chose computability theory as a direction and asked for a single treatment of McDonald's four questions. Astra (OpenAI) developed the labelled constructions and the proofs in the first version. For this revision Astra found the one-query construction and the bounded-access separation, wrote the Lean proofs, checked them against Mathlib and revised the text.
+
 
 \begin{thebibliography}{2}
 \bibitem{lmns} Steffen Lempp, Joseph S. Miller, Andr\'e Nies and Mariya I. Soskova, \emph{Maximal towers and ultrafilter bases in computability theory}, Journal of Symbolic Logic \textbf{88} (2023), 1170--1190. \href{https://doi.org/10.1017/jsl.2022.60}{doi:10.1017/jsl.2022.60}.
-\bibitem{mcd} Logan McDonald, \emph{Maximal Eventually Different Families of Computable Functions}, 2026. Definitions 1.11--1.13, 2.4 and 2.18--2.19, Remark 2.20, Proposition 2.21, and Question 5.1(a)--(d). \href{https://arxiv.org/abs/2607.17512}{arXiv:2607.17512}.
+\bibitem{mcd} Logan McDonald, \emph{Maximal Eventually Different Families of Computable Functions}, 2026. Definitions 1.11--1.13, 2.4 and 2.18--2.19, Remark 2.20, Proposition 2.21, and Question 5.1(a)--(d), p.~44. \href{https://arxiv.org/abs/2607.17512}{arXiv:2607.17512}.
 \end{thebibliography}
 \end{document}

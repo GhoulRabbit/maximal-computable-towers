@@ -1,8 +1,17 @@
 # Maximal towers of computable sets and functions have the same Medvedev degree
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/maximal-computable-towers/tree/3eb8e95bdb3277945d5aa46d22d48b6f268f4380)
 
-[Paper page and citation](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper page and citation](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+
+## Version 2
+
+A single value query converts a function tower to a strict set tower. For a maximal weak tower, an arbitrarily slowly growing computable nondecreasing positive query budget suffices. No constant bound works, even for nonuniform reductions counting only distinct input rows. For any fixed strict tower, a comeager set of masks replacing rows by the full set defeats every bounded program.
+
+Theorem 2 is a separation for a single input against all bounded procedures. [TowerDecision.lean](lean/TowerDecision.lean) proves the simultaneous result for partial decision trees. [TowerUniform.lean](lean/TowerUniform.lean) gives the four positive reductions. [TowerCost.lean](lean/TowerCost.lean) treats prescribed budgets and the divergence of finite row bounds. For a function oracle, a query returns one natural number.
+
+第 2 版把每位只读一个函数值的正向转换与弱塔的查询下界放在一起。弱塔转换允许任意慢增长的可计算单调无界预算，却存在一座弱塔，使任何程序都无法在每个输出位置只访问固定上限的输入行来求严格塔或函数塔。对任意固定严格塔，按掩码选取原行或全集，这种坏输入对应的掩码构成余稀集。14 个 Lean 模块重新编译，核查了 44 个声明的公理依赖。
+
 
 ## Can a maximal tower of computable functions compute a maximal tower of computable sets? Can every maximal weak set tower be made strict?
 
@@ -16,4 +25,4 @@ Yes to all four parts of Logan McDonald's Question 5.1. Strict maximal set tower
 
 **Subject areas** · Mathematical logic · Computability theory · Medvedev degrees · Maximal towers
 
-**Citation** · Zirun Nie, *Maximal towers of computable sets and functions have the same Medvedev degree*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Citation file](CITATION.cff).
+**Citation** · Zirun Nie, *Maximal towers of computable sets and functions have the same Medvedev degree*, preprint, version 2, 2026. [Paper page](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Citation file](CITATION.cff).
