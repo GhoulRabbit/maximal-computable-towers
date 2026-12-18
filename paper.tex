@@ -5,12 +5,7 @@
 \usepackage{booktabs,needspace}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{6bp}
 \setlength{\emergencystretch}{2em}
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
-\raggedbottom
-\widowpenalty=7000\clubpenalty=7000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,14 +15,19 @@
 \newcommand{\med}{\leq_{\mathrm s}}
 \newcommand{\nats}{\mathbb N}
 \hypersetup{pdftitle={Maximal towers of computable sets and functions have the same Medvedev degree},pdfauthor={Zirun Nie},pdfkeywords={computability theory, maximal towers, Medvedev degrees, Muchnik degrees, pseudointersections},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Maximal towers of computable sets and functions have the same Medvedev degree\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Maximal towers of computable sets and functions\\ have the same Medvedev degree\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
+\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
-
 \noindent\textbf{Abstract.}
 All four conversions in McDonald's Question 5.1 hold uniformly. A single natural-valued query per output bit converts a maximal function tower into a strict maximal set tower. For an unordered weak tower the cost is different. Any computable nondecreasing positive bound tending to infinity suffices as a budget of membership queries per output position in row $e$. No constant suffices, even if the program and bound may depend on the input and we charge only for distinct input rows. In fact, fix any strict maximal tower and replace selected rows by the full set. For a comeager set of choices the resulting weak tower computes neither kind of strict tower with bounded row access. The obstruction uses the computability of individual output rows, even though no indices for them are supplied.
 
