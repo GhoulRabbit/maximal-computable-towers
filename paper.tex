@@ -31,7 +31,7 @@
 \noindent\textbf{Abstract.}
 All four conversions in McDonald's Question 5.1 hold uniformly. A single natural-valued query per output bit converts a maximal function tower into a strict maximal set tower. For an unordered weak tower the cost is different. Any computable nondecreasing positive bound tending to infinity suffices as a budget of membership queries per output position in row $e$. No constant suffices, even if the program and bound may depend on the input and we charge only for distinct input rows. In fact, fix any strict maximal tower and replace selected rows by the full set. For a comeager set of choices the resulting weak tower computes neither kind of strict tower with bounded row access. The obstruction uses the computability of individual output rows, even though no indices for them are supplied.
 
-\section{An order hidden in the input}
+\section{Almost inclusion and maximal computable towers}
 
 Suppose a sequence of infinite computable sets is decreasing modulo finite sets and has no infinite computable pseudointersection. Inserting copies of the full set between its rows preserves the almost-inclusion order as a relation on the family. It may destroy the order in which the rows were listed. Does this cost anything computationally? With unrestricted oracle access it costs nothing at the level of Medvedev degrees. With a fixed limit on how many input rows can be consulted for one decision, it can cost the entire reduction.
 
@@ -150,7 +150,7 @@ Let $B(z)=(B_e(z))$ be an array of sets for each mask $z$. Assume every individu
 Fix $e$ and a computable set $P$. The class on which $B_e(z)=P$ is closed, being an intersection of closed bit conditions. Its boundary is nowhere dense. Discard these boundaries for the countably many choices of $e,P$. At each remaining $z\in E$, the actual value of every row is on the list and $z$ is interior to the corresponding equality class.
 \end{proof}
 
-\section{The lower bound}
+\section{Lower bound on bounded-query reductions}
 
 \begin{proof}[Proof of Theorem~\ref{negative}]
 It suffices to treat set outputs. Composing a function output with $L$ preserves the bound because one value is requested.
@@ -200,8 +200,7 @@ The accompanying \href{https://github.com/GhoulRabbit/maximal-computable-towers/
 For the lower bound, \textit{no\_bounded\_recovery} treats any countable list of partial binary decision trees for each of the two targets. Each candidate has its own depth bound and must compute a joint array on finite masks whenever all its outputs exist there. The proof gives a common avoiding mask in every cylinder. The countable boundary cover is proved in \textit{Attempt.boundary\_cover}. The passage from oracle programs to these trees is the argument above. With $A$ fixed, a query to a fresh row asks for one mask bit. Between fresh rows the run is determined, including any divergence. Lean works directly with the resulting trees. The declarations \textit{width\_diverges} and \textit{function\_width\_diverges} prove the certificate form of Proposition~\ref{late} for total operators computable on the constant full array.
 
 \section*{Acknowledgment}
-I chose computability theory as a direction and asked for a single treatment of McDonald's four questions. Astra (OpenAI) developed the labelled constructions and the proofs in the first version. For this revision Astra found the one-query construction and the bounded-access separation, wrote the Lean proofs, checked them against Mathlib and revised the text.
-
+I chose computability theory as a direction and asked for a single treatment of McDonald's four questions. Astra, an AI assistant from OpenAI, developed the labelled constructions and the proofs in the first version. For this revision Astra found the one-query construction and the bounded-access separation, wrote the Lean proofs, checked them against Mathlib and revised the text.
 
 \begin{thebibliography}{2}
 \bibitem{lmns} Steffen Lempp, Joseph S. Miller, Andr\'e Nies and Mariya I. Soskova, \emph{Maximal towers and ultrafilter bases in computability theory}, Journal of Symbolic Logic \textbf{88} (2023), 1170--1190. \href{https://doi.org/10.1017/jsl.2022.60}{doi:10.1017/jsl.2022.60}.
