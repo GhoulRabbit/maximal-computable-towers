@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/maximal-computable-towers/tree/3eb8e95bdb3277945d5aa46d22d48b6f268f4380)
 
-[Paper page and citation](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+[Paper page and citation](https://ghoulrabbit.github.io/maximal-computable-towers/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification-4.37.1.json)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/maximal-computable-towers/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/maximal-computable-towers/tree/4390c4129b34529151c18728738bddb86ce3938e). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## Version 2
 

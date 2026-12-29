@@ -23,16 +23,25 @@ The Boolean input mask controls whether row i is the original row of a fixed str
 
 Proposition 6 is formalized as a certificate theorem for total operators computable at the full input. The paper explains the passage from a program total on legal inputs. Section 2 also notes the relativization of the positive results. The Lean files use unrelativized Mathlib computability.
 
-## Reproduction
+## Lean 4.37.1
 
-The toolchain is Lean 4.19.0. The Lake configuration pins mathlib to the commit for v4.19.0. From this directory, with Lean installed through elan and Python 3.10 or later, run
+14 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 2 declarations now depend on `Classical.choice`.
+
+* `LabelTower.Probe.certificate`
+* `LabelTower.strictify_nested`
+
+42 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake build
-lake env python verify.py
+python verify-4.37.1.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 44 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
-
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/maximal-computable-towers/tree/4390c4129b34529151c18728738bddb86ce3938e).

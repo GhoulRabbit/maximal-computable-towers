@@ -68,8 +68,8 @@ theorem block (a : Attempt) {z w : Bits} {s : ℕ} (eq : Agree w z s)
   obtain ⟨b,h⟩ := g.2 i
   let t := max b s
   let v (j : ℕ) := if j < t then w j else z j
-  have sv : Agree v w t := fun _ h' => if_pos h'
-  exact ⟨v,t,(sv.shorten (le_max_right ..)).trans eq,fun _ h' => if_neg (not_lt.mpr h'),
+  have sv : Agree v w t := fun _ h' => ite_eq_left h'
+  exact ⟨v,t,(sv.shorten (le_max_right ..)).trans eq,fun _ h' => ite_eq_right (not_lt.mpr h'),
     le_max_right ..,h _ (sv.shorten (le_max_left ..))⟩
 
 theorem extra_index {F : Bits → Bits} {z v : Bits} {n s t : ℕ}
@@ -125,8 +125,8 @@ theorem force_many (a : Attempt) {z : Bits} (f : Tail (fun j => z j = false))
 theorem good_thin (a : Attempt) (x : Bits) : ¬ Local (Near a.Good) x := by
   rintro ⟨r,dense⟩
   let z (j : ℕ) := if j < r then x j else false
-  have init : Agree z x r := fun _ h => if_pos h
-  have fin : Tail fun j => z j = false := ⟨r,fun _ h => if_neg (not_lt.mpr h)⟩
+  have init : Agree z x r := fun _ h => ite_eq_left h
+  have fin : Tail fun j => z j = false := ⟨r,fun _ h => ite_eq_right (not_lt.mpr h)⟩
   obtain ⟨s,_,p,_,inf,e,he⟩ := a.force_many fin (r := r)
     (fun y h => dense y (h.trans init)) (a.width+1)
   obtain ⟨b,hb⟩ := he e le_rfl

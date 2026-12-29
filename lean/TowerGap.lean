@@ -24,7 +24,7 @@ theorem gaps (D : ℕ → Finset ℕ) (k : ℕ) (bound : ∀ i, (D i).card ≤ k
       intro large
       obtain ⟨i,_,hi⟩ := large 0
       have lt : Nat.findGreatest P k < (insert j R).card := by
-        rw [Finset.card_insert_of_not_mem a,hR]
+        rw [Finset.card_insert_of_notMem a,hR]
         exact Nat.lt_succ_self _
       have le := le_trans (Finset.card_le_card hi) (bound i)
       exact Nat.findGreatest_is_greatest lt le ⟨insert j R,rfl,large⟩

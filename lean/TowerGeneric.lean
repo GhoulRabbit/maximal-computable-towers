@@ -26,14 +26,14 @@ theorem regular_step (P : Bits → Prop) (x : Bits) (n : ℕ) :
       ∀ z, Agree z y m → P z → Local (Near P) z := by
   classical
   let w (j : ℕ) := if j = n then true else x j
-  have initial : Agree w x n := fun i hi => if_neg (ne_of_lt hi)
+  have initial : Agree w x n := fun i hi => ite_eq_right (ne_of_lt hi)
   by_cases d : ∀ z, Agree z w (n+1) → Near P z
   · refine ⟨w,n+1,by omega,initial,by simp [w],?_⟩
     exact fun _ h _ => ⟨n+1,fun _ k => d _ (k.trans h)⟩
-  push_neg at d
+  push Not at d
   obtain ⟨v,hv,t⟩ := d
   unfold Near at t
-  push_neg at t
+  push Not at t
   obtain ⟨l,absent⟩ := t
   refine ⟨v,max (n+1) l,by omega,(hv.shorten (by omega)).trans initial,?_,?_⟩
   · exact (hv n (by omega)).trans (by simp [w])
@@ -95,14 +95,14 @@ theorem stable_limit (F : Bits → Bits) (k : ℕ)
   have merge (v : Bits) (hv : Agree v z r) (sub : Q (x i) v ⊆ D i) :
       F v (x i) = F w (x i) := by
     let t (j : ℕ) := if j < b then w j else v j
-    have base : Agree t w b := fun _ hj => if_pos hj
+    have base : Agree t w b := fun _ hj => ite_eq_left hj
     have a : F t (x i) = F v (x i) := by
       apply forced
       intro j hj
       by_cases lt : j < b
       · have l : j < r := (hole' _ (sub hj)).resolve_right (by omega)
-        exact (if_pos lt).trans ((hw _ l).trans (hv _ l).symm)
-      · exact if_neg lt
+        exact (ite_eq_left lt).trans ((hw _ l).trans (hv _ l).symm)
+      · exact ite_eq_right lt
     exact a.symm.trans (congrFun (constant _ base) _)
   exact ne i ((merge _ ((init i).shorten (by omega)) Finset.subset_union_right).trans
     (merge z (Agree.self _ _) Finset.subset_union_left).symm)

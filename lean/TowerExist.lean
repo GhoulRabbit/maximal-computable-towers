@@ -21,7 +21,7 @@ theorem listed {p : Bits} (hp : Computable p) : ∃ e, p = listing e := by
   refine ⟨Encodable.encode c, ?_⟩
   funext x
   apply Bool.eq_iff_iff.mpr
-  simp only [listing,decide_eq_true_eq,Denumerable.ofNat_encode,hc,Part.mem_some_iff]
+  simp only [listing,decide_eq_true_eq,Denumerable.ofNat_encode,hc]
   change p x = true ↔ 1 ∈ Part.some (bif p x then (1:ℕ) else 0)
   cases p x <;> simp
 
@@ -45,7 +45,7 @@ def side (P : Patch) (b : ℕ) : Patch where
   row := fun x => P.row x && decide (Col (P.free x) = b)
   free := fun x => Tag (P.free x)
   test := Primrec.and.to_comp.comp P.test
-    (Primrec.eq.to_comp.comp (col_pr.to_comp.comp P.access) (Computable.const b))
+    (Primrec.eq.decide.to_comp.comp (col_pr.to_comp.comp P.access) (Computable.const b))
   access := tag_pr.to_comp.comp P.access
   rich := by
     intro y n
@@ -113,7 +113,7 @@ theorem uniform_pseudo {A : Rows Bool} (ha : Computable₂ A)
   have hm : Computable₂ (fun z : ℕ × ℕ => fun i => A i z.2) :=
     Computable₂.mk (ha.comp Computable.snd (Computable.snd.comp Computable.fst))
   have hq : Computable q :=
-    Primrec.and.to_comp.comp (Primrec.nat_le.comp Primrec.fst Primrec.snd).to_comp
+    Primrec.and.to_comp.comp (Primrec.nat_le.decide.comp Primrec.fst Primrec.snd).to_comp
       (computable_scan hm (Primrec.nat_add.comp Primrec.fst (Primrec.const 1)).to_comp)
   have ex : ∀ k, ∃ x, q (k,x) = true := by
     intro k
@@ -138,7 +138,7 @@ theorem uniform_pseudo {A : Rows Bool} (ha : Computable₂ A)
   · apply Primrec.not.to_comp.comp
     apply computable_scan _ (Primrec.nat_add.comp Primrec.id (Primrec.const 1)).to_comp
     exact Computable₂.mk (Primrec.not.to_comp.comp
-      (Primrec.eq.to_comp.comp (cw.comp Computable.snd) Computable.fst))
+      (Primrec.eq.decide.to_comp.comp (cw.comp Computable.snd) Computable.fst))
   · exact fun b => ⟨w b,(hw b).1,(rule _).mpr ⟨b,(hw b).1,rfl⟩⟩
   · intro j
     obtain ⟨b,hb⟩ := cap w j

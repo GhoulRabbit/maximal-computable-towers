@@ -38,8 +38,8 @@ theorem arbitrary_slow (s : ℕ → ℕ) (c : Computable s) (inc : Monotone s) (
 
 theorem label_computable {g : Rows ℕ} (c : Computable₂ g) : Computable₂ (label g) :=
   Computable₂.mk (Primrec.and.to_comp.comp
-    (Primrec.nat_lt.comp Primrec.fst (tag_pr.comp Primrec.snd)).to_comp
-    (Primrec.nat_le.to_comp.comp (tag_pr.comp Primrec.snd).to_comp
+    (Primrec.nat_lt.decide.comp Primrec.fst (tag_pr.comp Primrec.snd)).to_comp
+    (Primrec.nat_le.decide.to_comp.comp (tag_pr.comp Primrec.snd).to_comp
       (c.comp Computable.fst (col_pr.comp Primrec.snd).to_comp)))
 
 theorem label_inherits {T : Rows Bool → Rows ℕ} {A : Rows Bool} {e n : ℕ} {S : Finset ℕ}

@@ -21,8 +21,8 @@ theorem tag_pr : Primrec Tag := Primrec.snd.comp Primrec.unpair
 
 theorem label_row {g : Rows ℕ} (i : ℕ) (h : Computable (g i)) :
     Computable (label g i) :=
-  Primrec.and.to_comp.comp (Primrec.nat_lt.comp (Primrec.const i) tag_pr).to_comp
-    (Primrec.nat_le.to_comp.comp tag_pr.to_comp (h.comp col_pr.to_comp))
+  Primrec.and.to_comp.comp (Primrec.nat_lt.comp (Primrec.const i) tag_pr).decide.to_comp
+    (Primrec.nat_le.decide.to_comp.comp tag_pr.to_comp (h.comp col_pr.to_comp))
 
 theorem label_down {g : Rows ℕ} (e : ℕ) (h : Below (g (e+1)) (g e)) :
     Sub (label g (e+1)) (label g e) := by
@@ -69,7 +69,7 @@ theorem computable_pick {p : Bits} (a : Hits p) (hp : Computable p) :
     Computable (pick a) := by
   let q : ℕ × ℕ → Bool := fun u => p u.2 && decide (u.1 ≤ Col u.2)
   have hq : Computable q := Primrec.and.to_comp.comp (hp.comp Computable.snd)
-    (Primrec.nat_le.comp Primrec.fst (col_pr.comp Primrec.snd)).to_comp
+    (Primrec.nat_le.comp Primrec.fst (col_pr.comp Primrec.snd)).decide.to_comp
   apply (Partrec.rfind hq.partrec.to₂).of_eq_tot
   intro x
   have test : q (x,pick a x) = true := by simpa [q] using pick_ok a x
@@ -84,7 +84,7 @@ def extract {p : Bits} (a : Hits p) (x : ℕ) : ℕ :=
 theorem computable_extract {p : Bits} (a : Hits p) (hp : Computable p) :
     Computable (extract a) := by
   have hc := computable_pick a hp
-  exact (Primrec.eq.to_comp.comp (col_pr.to_comp.comp hc) Computable.id).cond
+  exact (Primrec.eq.decide.to_comp.comp (col_pr.to_comp.comp hc) Computable.id).cond
     (tag_pr.to_comp.comp hc) (Computable.const 0)
 
 theorem extract_lower {p : Bits} {g : Rows ℕ} (a : Pseudo (label g) p) :

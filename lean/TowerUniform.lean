@@ -21,8 +21,8 @@ theorem label_single : Single label := by
     col_pr.comp Primrec.snd, ?_, fun _ _ _ => rfl⟩
   have t : Primrec (fun w : (ℕ × ℕ) × ℕ => Tag w.1.2) :=
     tag_pr.comp (Primrec.snd.comp Primrec.fst)
-  exact Primrec.and.comp (Primrec.nat_lt.comp (Primrec.fst.comp Primrec.fst) t)
-    (Primrec.nat_le.comp t Primrec.snd)
+  exact Primrec.and.comp (Primrec.nat_lt.decide.comp (Primrec.fst.comp Primrec.fst) t)
+    (Primrec.nat_le.decide.comp t Primrec.snd)
 
 theorem weigh_single : Single weigh :=
   ⟨Prod.snd, fun w => bif w.2 then w.1.2 else 0, Primrec.snd,
@@ -64,8 +64,8 @@ theorem scheduled_prefix {s : ℕ → ℕ} (hs : Computable s) : PrefixReads s (
     col_pr.comp Primrec.snd,?_,fun _ _ _ => rfl⟩
   have t : Primrec (fun w : (ℕ × ℕ) × Bool => w.1.2) := Primrec.snd.comp Primrec.fst
   exact Primrec.and.comp
-    (Primrec.nat_lt.comp (Primrec.fst.comp Primrec.fst) (tag_pr.comp t))
-    (Primrec.nat_le.comp (tag_pr.comp t)
+    (Primrec.nat_lt.decide.comp (Primrec.fst.comp Primrec.fst) (tag_pr.comp t))
+    (Primrec.nat_le.decide.comp (tag_pr.comp t)
       (Primrec.snd.cond (col_pr.comp t) (Primrec.const 0)))
 
 theorem weighted_prefix {s : ℕ → ℕ} {T : Rows Bool → Rows Bool} (h : PrefixReads s T) :

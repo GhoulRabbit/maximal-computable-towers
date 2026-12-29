@@ -44,7 +44,7 @@ theorem weigh_equivalence (A : Rows Bool) : NoLower (weigh A) ↔ NoPseudo A := 
   · intro a p hp b
     exact a _ (hp.cond Computable.id (Computable.const 0)) (weigh_lower b)
   · intro a f hf b
-    exact a _ (Primrec.nat_lt.to_comp.comp (Computable.const 0) hf) (support_pseudo b)
+    exact a _ (Primrec.nat_lt.decide.to_comp.comp (Computable.const 0) hf) (support_pseudo b)
 
 theorem weigh_row {A : Rows Bool} {i : ℕ} (h : Computable (A i)) :
     Computable (weigh A i) := h.cond Computable.id (Computable.const 0)

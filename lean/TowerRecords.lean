@@ -47,9 +47,9 @@ def record (h : ℕ → ℕ) (n : ℕ) : Bool :=
 
 theorem computable_record {h : ℕ → ℕ} (a : Computable h) : Computable (record h) := by
   have c : Computable₂ (fun x y => decide (h y < h x)) :=
-    Computable₂.mk (Primrec.nat_lt.to_comp.comp (a.comp Computable.snd) (a.comp Computable.fst))
+    Computable₂.mk (Primrec.nat_lt.decide.to_comp.comp (a.comp Computable.snd) (a.comp Computable.fst))
   exact Primrec.and.to_comp.comp
-    (Primrec.eq.to_comp.comp tag_pr.to_comp (a.comp col_pr.to_comp))
+    (Primrec.eq.decide.to_comp.comp tag_pr.to_comp (a.comp col_pr.to_comp))
     ((computable_scan c Computable.id).comp col_pr.to_comp)
 
 theorem record_infinite {h : ℕ → ℕ} (a : High h) : InfSet (record h) := by
